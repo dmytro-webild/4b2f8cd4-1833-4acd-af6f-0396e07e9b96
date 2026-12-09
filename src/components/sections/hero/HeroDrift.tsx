@@ -97,8 +97,8 @@ export default function HeroDrift({
             className="aspect-[16/9] overflow-hidden rounded-[var(--radius-image)]"
           >
             <MotionMedia
-              src="photo://modern clean business team working in bright minimal workspace"
-              alt="Modern professional business team working in bright workspace"
+              src="https://img.b2bpic.net/free-photo/people-working-office_23-2147727679.jpg"
+              alt="modern clean business team working in bright minimal workspace"
               loading="eager"
               decoding="async"
               fetchPriority="high"
