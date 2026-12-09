@@ -31,7 +31,6 @@ const DEFAULT_REFERENCES: ReferenceItem[] = [
     client: "VATAM GROUP",
     category: "Marketing és márkaépítés",
     logoUrl: "https://storage.googleapis.com/webild/users/user_3NFSNfcKO0viL3qiC1n0Umz7X7k/uploaded-1796849669300-94lt3cg0.png",
-    logoScale: "scale-125",
     tasks: [
       "Közösségimédia-tartalmak és bejegyzések",
       "Marketingkommunikáció és kampányötletek",
@@ -43,7 +42,6 @@ const DEFAULT_REFERENCES: ReferenceItem[] = [
     client: "KLÍMA GENERÁCIÓ",
     category: "Marketing és kampánykommunikáció",
     logoUrl: "https://storage.googleapis.com/webild/users/user_3NFSNfcKO0viL3qiC1n0Umz7X7k/uploaded-1796849577688-kwhus9gw.png",
-    logoScale: "scale-125",
     tasks: [
       "Midea termékek promóciós kampányai",
       "Black Week kampánykommunikáció",
@@ -55,7 +53,6 @@ const DEFAULT_REFERENCES: ReferenceItem[] = [
     client: "450° by TZG",
     category: "Kreatív marketing és kommunikáció",
     logoUrl: "https://storage.googleapis.com/webild/users/user_3NFSNfcKO0viL3qiC1n0Umz7X7k/uploaded-1796849760536-b7wj6h2i.jpg",
-    logoScale: "scale-[1.6]",
     tasks: [
       "Közösségimédia-tartalmak",
       "Promóciós kommunikáció",
@@ -67,7 +64,6 @@ const DEFAULT_REFERENCES: ReferenceItem[] = [
     client: "CSERI PINCÉSZET",
     category: "Social media és videós tartalomgyártás",
     logoUrl: "https://site-2871605.mozfiles.com/files/2871605/logolist/s/cseri-faae9219.png",
-    logoScale: "scale-125",
     tasks: [
       "Social media videók készítése",
       "Rövid, figyelemfelkeltő promóciós videók",
@@ -131,19 +127,19 @@ export default function PortfolioReferences({
               className="group kit-card relative flex flex-col justify-between p-[clamp(1.5rem,3vw,2.25rem)] pb-[clamp(3.5rem,5vw,4.5rem)] border border-border/50 shadow-xs transition-all duration-300 hover:shadow-md"
             >
               <div className="flex flex-col gap-4">
-                <div className="flex items-center justify-between border-b border-border/60 pb-4">
-                  <div>
+                <div className="flex items-center justify-between gap-3 sm:gap-4 border-b border-border/60 pb-4">
+                  <div className="min-w-0 flex-1">
                     <h3 className="text-[length:var(--text-h2)] font-light tracking-wide">{item.client}</h3>
                     <p className="mt-1 inline-block rounded-full bg-accent/30 px-3 py-0.5 text-[length:var(--text-small)] font-medium text-accent-foreground">
                       {item.category}
                     </p>
                   </div>
                   {item.logoUrl && (
-                    <div className="size-16 sm:size-20 rounded-[var(--radius-image)] bg-background p-1.5 flex items-center justify-center border border-border/60 shrink-0 shadow-xs overflow-hidden">
+                    <div className="h-14 sm:h-16 w-28 sm:w-36 rounded-[var(--radius-image)] bg-background p-2 sm:p-2.5 flex items-center justify-center border border-border/60 shrink-0 shadow-xs overflow-hidden">
                       <Media
                         src={item.logoUrl}
                         alt={item.client}
-                        className={cn("max-h-full max-w-full object-contain transition-transform duration-300", item.logoScale ?? "scale-125")}
+                        className={cn("h-full w-full object-contain transition-transform duration-300 group-hover:scale-105", item.logoScale)}
                       />
                     </div>
                   )}
