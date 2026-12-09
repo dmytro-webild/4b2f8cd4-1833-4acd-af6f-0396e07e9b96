@@ -55,7 +55,7 @@ const DEFAULT_REFERENCES: ReferenceItem[] = [
     client: "450° by TZG",
     category: "Kreatív marketing és kommunikáció",
     logoUrl: "https://storage.googleapis.com/webild/users/user_3NFSNfcKO0viL3qiC1n0Umz7X7k/uploaded-1796849760536-b7wj6h2i.jpg",
-    logoScale: "scale-[1.65] sm:scale-[1.85] group-hover:scale-[1.75] group-hover:sm:scale-[1.95]",
+    logoScale: "translate-y-2 sm:translate-y-2.5 scale-[1.55] sm:scale-[1.7] group-hover:translate-y-2 group-hover:scale-[1.65] group-hover:sm:scale-[1.8]",
     tasks: [
       "Közösségimédia-tartalmak",
       "Promóciós kommunikáció",
@@ -143,7 +143,7 @@ export default function PortfolioReferences({
                       <Media
                         src={item.logoUrl}
                         alt={item.client}
-                        className={cn("h-full w-full object-contain transition-transform duration-300 group-hover:scale-110", item.logoScale ?? "scale-110")}
+                        className={cn("h-full w-full object-contain object-center transition-transform duration-300 group-hover:scale-110", item.logoScale ?? "scale-110")}
                       />
                     </div>
                   )}
