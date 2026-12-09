@@ -1,21 +1,13 @@
-"use client";
-
 import { useId, useState } from "react";
-import { Plus } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import MakroTitle from "@/components/kit/MakroTitle";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import BlurReveal from "@/components/kit/BlurReveal";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
-
-const SPRING = { type: "spring", bounce: 0.2, duration: 1 } as const;
-const OPEN_SPRING = { type: "spring", stiffness: 500, damping: 60, mass: 1 } as const;
 
 type Item = { title: string; description: string };
 
 type FaqPaperAccordionProps = {
-  tag?: string;
   title?: string;
   items?: Item[];
   ariaLabel?: string;
@@ -23,117 +15,61 @@ type FaqPaperAccordionProps = {
 };
 
 const DEFAULT_ITEMS: Item[] = [
-  {
-    title: "Milyen területeken tudtok segíteni?",
-    description: "Komplex kreatív és marketingmegoldásokkal támogatjuk a vállalkozásokat: videó- és fotógyártás, közösségimédia-kezelés, arculattervezés, online hirdetések, kreatív kampányok, employer branding és stratégiai tanácsadás."
-  },
-  {
-    title: "Készítetek videókat és fotókat közösségi médiára?",
-    description: "Igen, látványos és professzionális vizuális tartalmakat készítünk. Reklámfilmek, céges bemutatkozók, Reels, TikTok videók és termékfotók gyártását vállaljuk a koncepciótól az utómunkáig."
-  },
-  {
-    title: "Vállaljátok a közösségi oldalak kezelését?",
-    description: "Igen, tudatos és következetes online jelenlétet alakítunk ki az Instagram, Facebook és TikTok felületeken. Tartalomnaptárt készítünk, posztokat tervezünk, szöveget írunk és havi teljesítményértékelést nyújtunk."
-  },
-  {
-    title: "Kezeltek Facebook- és Instagram-hirdetéseket?",
-    description: "Igen, célzott digitális hirdetési megoldásokkal támogatjuk az online láthatóságot, az érdeklődőszerzést és a kampánycélok elérését kampánytervezéssel és folyamatos optimalizálással."
-  },
-  {
-    title: "Arculat- és grafikai tervezésben is tudtok segíteni?",
-    description: "Igen, egyedi és következetes vizuális identitást hozunk létre: logótervezés, teljes arculattervezés, grafikai tervezés, névjegykártyák és marketinganyagok készítése."
-  },
-  {
-    title: "Marketingstratégiában is tudtok segíteni?",
-    description: "Igen, átgondolt marketingstratégiával segítjük a vállalkozásokat. Marketingaudittal, versenytárselemzéssel és személyre szabott kommunikációs stratégiával építjük márkádat."
-  }
+  { title: "What exactly is this?", description: "A particle layer for websites. One cloud of points takes a new shape for each section and answers the pointer as people move across it." },
+  { title: "Does it run on older phones?", description: "Yes. Phones draw fewer particles at a lower pixel ratio, and the scene pauses when the tab is hidden." },
+  { title: "Is it accessible?", description: "All the content is ordinary text. With reduced motion turned on, the shapes still change but nothing drifts or swirls." },
+  { title: "Can it take my own shape?", description: "Any 3D model in the library can become the cloud: the page samples points across its surface when it loads." },
 ];
 
-export default function FaqPaperAccordion({
-  tag = "GYAKORI KÉRDÉSEK",
-  title = "Gyakran ismételt kérdések",
-  items = DEFAULT_ITEMS,
-  ariaLabel,
-  className,
-}: FaqPaperAccordionProps) {
-  const reduce = useReducedMotion();
-  const baseId = useId();
-  const [open, setOpen] = useState<number | null>(0);
+const STAR = "M11 2v18M2 11h18M4.6 4.6l12.8 12.8M17.4 4.6 4.6 17.4";
+
+const FaqPaperAccordion = ({ title = "Questions people ask", items = DEFAULT_ITEMS, ariaLabel, className }: FaqPaperAccordionProps) => {
+  const [open, setOpen] = useState(0);
+  const id = useId();
 
   return (
-    <section id="faq" aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
-      <div className="mx-auto flex w-[var(--container)] flex-col items-center">
-        {tag && (
-          <motion.p
-            initial={reduce ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={SPRING}
-            className="mb-4 rounded-full bg-card px-4 py-1 text-[length:var(--text-label)] font-medium text-foreground shadow-xs uppercase tracking-wide"
-          >
-            {tag}
-          </motion.p>
-        )}
-
-        <MakroTitle text={title} className="max-w-[18em] text-center text-[length:var(--text-h1)] font-light leading-[1.2]" />
-
-        <ul className="mt-[clamp(2.5rem,5vw,3.5rem)] flex w-full max-w-[48rem] flex-col gap-3">
-          {items.map((item, index) => {
-            const isOpen = open === index;
-            const panelId = `${baseId}-panel-${index}`;
-            const buttonId = `${baseId}-button-${index}`;
+    <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)]", className)}>
+      <div className="kit-card mx-auto flex w-[var(--container)] flex-col items-center p-[1.375rem] lg:p-8">
+        <svg viewBox="0 0 22 22" aria-hidden="true" className="mb-[1.125rem] size-[1.125rem]">
+          <path d={STAR} stroke="currentColor" strokeWidth="1.4" fill="none" />
+        </svg>
+        <BlurReveal as="h2" className="max-w-[18ch] text-balance text-center text-[length:var(--text-h2)]">
+          {title}
+        </BlurReveal>
+        <ul className="mt-[clamp(1.5rem,3vw,3rem)] w-full max-w-[40rem]">
+          {items.map((item, i) => {
+            const expanded = open === i;
             return (
-              <motion.li
-                key={`${index}-${item.title}`}
-                initial={reduce ? false : { opacity: 0, y: 32 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-                transition={{ ...SPRING, delay: Math.min(index, 5) * 0.05 }}
-                className="rounded-[var(--radius-image)] bg-card text-card-foreground shadow-xs border border-border/40 overflow-hidden"
-              >
-                <h3>
-                  <button
-                    id={buttonId}
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpen(isOpen ? null : index)}
-                    className="flex w-full cursor-pointer items-start justify-between gap-6 px-[clamp(1.25rem,2.6vw,2.25rem)] py-[clamp(1.25rem,2.2vw,1.5rem)] text-left text-[length:calc(var(--text-h3)*0.85)] font-normal leading-[1.35] tracking-[-0.01em]"
-                  >
-                    <span className="text-balance">{item.title}</span>
-                    <Plus
-                      aria-hidden="true"
-                      strokeWidth={1.5}
-                      className={cn(
-                        "mt-1 size-5 shrink-0 text-muted-foreground transition-transform duration-[var(--dur-base)] ease-[var(--ease-out)]",
-                        isOpen && "rotate-45 text-foreground",
-                      )}
-                    />
-                  </button>
-                </h3>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={buttonId}
-                      initial={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                      animate={reduce ? { opacity: 1 } : { height: "auto", opacity: 1 }}
-                      exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                      transition={OPEN_SPRING}
-                      className="overflow-hidden"
-                    >
-                      <p className="max-w-[42em] px-[clamp(1.25rem,2.6vw,2.25rem)] pb-[clamp(1.25rem,2.2vw,1.75rem)] text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground">
-                        {item.description}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.li>
+              <li key={i} className="border-b border-border">
+                <button
+                  type="button"
+                  id={`${id}-q${i}`}
+                  aria-expanded={expanded}
+                  aria-controls={`${id}-a${i}`}
+                  onClick={() => setOpen(expanded ? -1 : i)}
+                  className="flex w-full cursor-pointer items-center justify-between gap-5 py-5 text-left text-[length:var(--text-label)] uppercase tracking-[0.03em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+                >
+                  <p className="text-balance">{item.title}</p>
+                  <div aria-hidden="true" className="relative size-3 flex-none">
+                    <div className="absolute inset-x-0 top-1/2 h-px bg-current" />
+                    <div className={cn("absolute inset-x-0 top-1/2 h-px bg-current transition-transform duration-[400ms] ease-[var(--ease-out)]", expanded ? "rotate-0" : "rotate-90")} />
+                  </div>
+                </button>
+                <div
+                  id={`${id}-a${i}`}
+                  role="region"
+                  aria-labelledby={`${id}-q${i}`}
+                  className={cn("grid transition-[grid-template-rows] duration-500 ease-[var(--ease-out)]", expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}
+                >
+                  <p className={cn("max-w-[32.5rem] overflow-hidden text-[length:var(--text-small)] leading-[1.5] text-muted-foreground", expanded && "pb-5")}>{item.description}</p>
+                </div>
+              </li>
             );
           })}
         </ul>
       </div>
     </section>
   );
-}
+};
+
+export default FaqPaperAccordion;

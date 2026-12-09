@@ -1,10 +1,5 @@
-"use client";
-
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import { List } from "lucide-react";
-import MakroTitle from "@/components/kit/MakroTitle";
-import { MotionMedia } from "@/components/kit/Media";
+import BlurReveal from "@/components/kit/BlurReveal";
+import StarButton from "@/components/kit/StarButton";
 
 type HeroDriftProps = {
   title?: string;
@@ -16,137 +11,51 @@ type HeroDriftProps = {
   className?: string;
 };
 
-const spring = { type: "spring", bounce: 0.2, duration: 1 } as const;
-const calm = { duration: 1.4, ease: [0.22, 1, 0.36, 1] } as const;
-
 export default function HeroDrift({
-  title = "TÖBB MINT JELENLÉT. VALÓDI MÁRKAÉPÍTÉS.",
-  description = "Segítünk vállalkozásodnak kitűnni a digitális világban. Kreatív tartalmakkal, tudatos stratégiával és modern marketingmegoldásokkal építjük márkád jövőjét.",
-  tags = ["KREATÍV TARTALMAK", "TUDATOS STRATÉGIA", "MODERN MEGOLDÁSOK", "MÁRKAÉPÍTÉS"],
-  primaryButton = { text: "KÉRJ AJÁNLATOT", href: "#contact" },
-  secondaryButton = { text: "SZOLGÁLTATÁSOK", href: "#services" },
+  title = "Motion that answers back",
+  description = "It follows your pointer, your scroll and your pause, and it moves in reply.",
+  tags = ["Particle engine", "Scroll morphs", "Pointer field"],
+  primaryButton = { text: "Start a project", href: "#contact" },
+  secondaryButton,
   introDelay = 0,
   className,
 }: HeroDriftProps) {
-  const reduce = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.6 });
-  const imageY = useTransform(progress, [0, 1], ["0%", reduce ? "0%" : "5%"]);
-
-  const appear = (y: number, delay: number) =>
-    reduce ? {} : { initial: { opacity: 0, y }, animate: { opacity: 1, y: 0 }, transition: { ...spring, delay: delay + introDelay } };
-
   return (
-    <section
-      ref={sectionRef}
-      id="home"
-      aria-label="Kezdőlap"
-      className={`relative isolate overflow-hidden bg-background pb-[var(--section-space)] pt-[clamp(6.5rem,9vw,8.5rem)] text-foreground ${className ?? ""}`}
-    >
-      <div className="relative mx-auto flex w-[var(--container)] flex-col items-center text-center">
-        <motion.div {...appear(24, 0)} className="flex max-w-full items-center gap-[0.5rem] rounded-full bg-card px-[0.875rem] py-[0.375rem] text-card-foreground shadow-xs">
-          <List aria-hidden="true" className="size-4 shrink-0 opacity-75 text-accent-foreground" strokeWidth={1.5} />
-          <p className="truncate text-[length:var(--text-label)] font-medium leading-[1.5]">LUMEN. – Ötletekből érték.</p>
-        </motion.div>
-
-        <MakroTitle
-          tag="h1"
-          text={title}
-          immediate
-          byLine
-          delay={introDelay + 0.12}
-          className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[14em] text-[length:var(--text-display)] font-light leading-[1.1] tracking-[var(--heading-tracking)]"
-        />
-
-        {description && (
-          <motion.p {...appear(48, 0.45)} className="mt-[clamp(1rem,2vw,1.5rem)] max-w-[34rem] text-balance text-[length:var(--text-body-lg)] leading-[1.5] text-muted-foreground">
-            {description}
-          </motion.p>
-        )}
-
-        {(primaryButton || secondaryButton) && (
-          <motion.div {...appear(48, 0.6)} className="mt-[clamp(1.75rem,3.4vw,3rem)] flex flex-wrap items-center justify-center gap-x-[1rem] gap-y-[1.25rem]">
-            {primaryButton && (
-              <a href={primaryButton.href} className="btn-primary btn-lg">
-                {primaryButton.text}
-              </a>
+    <section aria-label="Introduction" data-drift="hero" className={`relative h-svh min-h-[40rem] overflow-x-clip ${className ?? ""}`}>
+      <div className="mx-auto flex h-full w-[var(--container)] flex-col pb-7 pt-24 lg:pb-[1.625rem] lg:pt-[15svh]">
+        <BlurReveal as="h1" words={title} delay={introDelay} className="max-w-[11ch] text-balance text-[length:var(--text-display)]" />
+        <div className="flex-1" />
+        <div className="relative">
+          <div aria-hidden="true" className="absolute -left-[50vw] -right-[50vw] top-0 h-px bg-border lg:bg-[linear-gradient(90deg,var(--border)_0_33%,transparent_33%_67%,var(--border)_67%)]" />
+          <div className="flex flex-col gap-6 pt-6 lg:gap-8 lg:pt-7">
+            {description && (
+              <BlurReveal as="p" delay={introDelay + 0.15} className="max-w-[22.5rem] text-balance text-[length:var(--text-label)] uppercase leading-[1.35] tracking-[0.02em]">
+                {description}
+              </BlurReveal>
             )}
-            {secondaryButton && (
-              <a href={secondaryButton.href} className="btn-secondary btn-lg bg-card">
-                {secondaryButton.text}
-              </a>
-            )}
-          </motion.div>
-        )}
-      </div>
-
-      {/* Hero Board Frame */}
-      <div className="relative mx-auto mt-[clamp(3rem,5vw,4.5rem)] w-[var(--container)]">
-        <motion.div
-          data-hero-board
-          initial={reduce ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.01, delay: introDelay + 0.8 }}
-          className="rounded-[var(--radius-card)] bg-card p-[clamp(0.375rem,1vw,0.75rem)] shadow-sm"
-        >
-          <motion.div
-            initial={reduce ? false : { opacity: 0, clipPath: "inset(6% 6% 6% 6% round 16px)" }}
-            animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 16px)" }}
-            transition={{ ...calm, delay: introDelay + 0.8 }}
-            className="aspect-[16/9] overflow-hidden rounded-[var(--radius-image)]"
-          >
-            <MotionMedia
-              src="https://img.b2bpic.net/free-photo/people-working-office_23-2147727679.jpg"
-              alt="People working in office"
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-              style={{ y: imageY, scale: 1.08 }}
-              className="size-full object-cover"
-            />
-          </motion.div>
-        </motion.div>
-
-        {/* Floating KPI Cards */}
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...spring, delay: introDelay + 1.2 }}
-          className="absolute -bottom-6 left-6 z-10 hidden sm:flex items-center gap-3 rounded-[var(--radius-image)] bg-card/90 p-4 shadow-lg backdrop-blur-md border border-border/50"
-        >
-          <span className="flex size-3 rounded-full bg-accent" />
-          <div>
-            <p className="font-semibold text-[length:var(--text-body)]">100% Stratégia</p>
-            <p className="text-[length:var(--text-small)] text-muted-foreground">Tudatos és mérhető növekedés</p>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...spring, delay: introDelay + 1.35 }}
-          className="absolute -top-6 right-6 z-10 hidden md:flex items-center gap-3 rounded-[var(--radius-image)] bg-card/90 p-4 shadow-lg backdrop-blur-md border border-border/50"
-        >
-          <span className="text-xl">✨</span>
-          <div>
-            <p className="font-semibold text-[length:var(--text-body)]">Prémium Megjelenés</p>
-            <p className="text-[length:var(--text-small)] text-muted-foreground">Egyedi vizuális identitás</p>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* Tags footer row */}
-      {tags && tags.length > 0 && (
-        <div className="mx-auto mt-[clamp(2.5rem,4vw,3.5rem)] flex w-[var(--container)] flex-wrap items-center justify-center gap-x-8 gap-y-3 pt-6 border-t border-border/60 text-[length:var(--text-small)] text-muted-foreground">
-          {tags.map((tag, i) => (
-            <div key={tag} className="flex items-center gap-3">
-              {i > 0 && <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />}
-              <span className="font-medium tracking-wide uppercase">{tag}</span>
+            <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+              {tags.length > 0 && (
+                <BlurReveal delay={introDelay + 0.3} className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[length:var(--text-label)] text-muted-foreground lg:text-[length:var(--text-small)]">
+                  {tags.map((tag, i) => (
+                    <div key={tag} className="flex items-center gap-4">
+                      {i > 0 && <div aria-hidden="true" className="hidden size-1 rounded-full bg-current lg:block" />}
+                      <p className="whitespace-nowrap uppercase">{tag}</p>
+                    </div>
+                  ))}
+                </BlurReveal>
+              )}
+              <BlurReveal delay={introDelay + 0.45} className="flex w-full flex-col gap-1.5 lg:w-auto lg:flex-row">
+                {secondaryButton && (
+                  <a href={secondaryButton.href} className="btn-secondary">
+                    <p className="btn-label">{secondaryButton.text}</p>
+                  </a>
+                )}
+                <StarButton text={primaryButton.text} href={primaryButton.href} className="w-full lg:w-auto" />
+              </BlurReveal>
             </div>
-          ))}
+          </div>
         </div>
-      )}
+      </div>
     </section>
   );
 }
