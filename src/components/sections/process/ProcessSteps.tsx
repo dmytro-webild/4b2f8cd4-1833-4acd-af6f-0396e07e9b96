@@ -100,7 +100,7 @@ export default function ProcessSteps({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "0px 0px -10% 0px" }}
             transition={{ ...spring, delay: index * 0.1 }}
-            className="kit-card flex flex-col justify-between gap-6 p-[clamp(1.25rem,2vw,1.75rem)] border border-border/50 shadow-xs"
+            className="kit-card flex flex-col justify-start gap-4 p-[clamp(1.25rem,2vw,1.75rem)] border border-border/50 shadow-xs h-full"
           >
             <div className="flex items-center justify-between border-b border-border/60 pb-3">
               <span className="flex size-8 items-center justify-center rounded-full bg-accent text-[length:var(--text-small)] font-semibold text-accent-foreground">
@@ -109,9 +109,13 @@ export default function ProcessSteps({
               <span className="size-2 rounded-full bg-accent" />
             </div>
 
-            <div className="flex flex-col gap-2">
-              <h3 className="text-[length:calc(var(--text-h3)*0.85)] font-normal leading-[1.3]">{item.title}</h3>
-              <p className="text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">{item.description}</p>
+            <div className="flex flex-col gap-2 flex-1">
+              <h3 className="text-[length:calc(var(--text-h3)*0.8)] font-medium leading-[1.35] lg:min-h-[2.7em] flex items-start">
+                {item.title}
+              </h3>
+              <p className="text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">
+                {item.description}
+              </p>
             </div>
           </motion.article>
         ))}
