@@ -97,8 +97,8 @@ export default function HeroDrift({
             className="aspect-[16/9] overflow-hidden rounded-[var(--radius-image)]"
           >
             <MotionMedia
-              src="photo://creative marketing agency studio team strategy"
-              alt="Lumen Agency kreatív stúdió"
+              src="https://img.b2bpic.net/free-photo/people-working-office_23-2147727679.jpg"
+              alt="People working in office"
               loading="eager"
               decoding="async"
               fetchPriority="high"
