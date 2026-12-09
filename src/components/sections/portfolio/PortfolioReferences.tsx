@@ -13,6 +13,7 @@ export type ReferenceItem = {
   client: string;
   category: string;
   logoUrl?: string;
+  logoScale?: string;
   tasks: string[];
 };
 
@@ -30,6 +31,7 @@ const DEFAULT_REFERENCES: ReferenceItem[] = [
     client: "VATAM GROUP",
     category: "Marketing és márkaépítés",
     logoUrl: "https://storage.googleapis.com/webild/users/user_3NFSNfcKO0viL3qiC1n0Umz7X7k/uploaded-1796849669300-94lt3cg0.png",
+    logoScale: "scale-125",
     tasks: [
       "Közösségimédia-tartalmak és bejegyzések",
       "Marketingkommunikáció és kampányötletek",
@@ -41,6 +43,7 @@ const DEFAULT_REFERENCES: ReferenceItem[] = [
     client: "KLÍMA GENERÁCIÓ",
     category: "Marketing és kampánykommunikáció",
     logoUrl: "https://storage.googleapis.com/webild/users/user_3NFSNfcKO0viL3qiC1n0Umz7X7k/uploaded-1796849577688-kwhus9gw.png",
+    logoScale: "scale-125",
     tasks: [
       "Midea termékek promóciós kampányai",
       "Black Week kampánykommunikáció",
@@ -52,6 +55,7 @@ const DEFAULT_REFERENCES: ReferenceItem[] = [
     client: "450° by TZG",
     category: "Kreatív marketing és kommunikáció",
     logoUrl: "https://storage.googleapis.com/webild/users/user_3NFSNfcKO0viL3qiC1n0Umz7X7k/uploaded-1796849760536-b7wj6h2i.jpg",
+    logoScale: "scale-[1.6]",
     tasks: [
       "Közösségimédia-tartalmak",
       "Promóciós kommunikáció",
@@ -63,6 +67,7 @@ const DEFAULT_REFERENCES: ReferenceItem[] = [
     client: "CSERI PINCÉSZET",
     category: "Social media és videós tartalomgyártás",
     logoUrl: "https://site-2871605.mozfiles.com/files/2871605/logolist/s/cseri-faae9219.png",
+    logoScale: "scale-125",
     tasks: [
       "Social media videók készítése",
       "Rövid, figyelemfelkeltő promóciós videók",
@@ -134,8 +139,12 @@ export default function PortfolioReferences({
                     </p>
                   </div>
                   {item.logoUrl && (
-                    <div className="size-14 rounded-[var(--radius-image)] bg-background p-2.5 flex items-center justify-center border border-border/60 shrink-0 shadow-xs">
-                      <Media src={item.logoUrl} alt={item.client} className="max-h-full max-w-full object-contain" />
+                    <div className="size-16 sm:size-20 rounded-[var(--radius-image)] bg-background p-1.5 flex items-center justify-center border border-border/60 shrink-0 shadow-xs overflow-hidden">
+                      <Media
+                        src={item.logoUrl}
+                        alt={item.client}
+                        className={cn("max-h-full max-w-full object-contain transition-transform duration-300", item.logoScale ?? "scale-125")}
+                      />
                     </div>
                   )}
                 </div>
