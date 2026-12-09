@@ -55,7 +55,7 @@ const DEFAULT_REFERENCES: ReferenceItem[] = [
     client: "450° by TZG",
     category: "Kreatív marketing és kommunikáció",
     logoUrl: "https://storage.googleapis.com/webild/users/user_3NFSNfcKO0viL3qiC1n0Umz7X7k/uploaded-1796849760536-b7wj6h2i.jpg",
-    logoScale: "scale-110 sm:scale-120",
+    logoScale: "scale-[1.65] sm:scale-[1.85] group-hover:scale-[1.75] group-hover:sm:scale-[1.95]",
     tasks: [
       "Közösségimédia-tartalmak",
       "Promóciós kommunikáció",
