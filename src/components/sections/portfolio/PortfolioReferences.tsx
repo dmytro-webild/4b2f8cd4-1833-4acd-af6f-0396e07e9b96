@@ -40,7 +40,7 @@ const DEFAULT_REFERENCES: ReferenceItem[] = [
   {
     client: "KLÍMA GENERÁCIÓ",
     category: "Marketing és kampánykommunikáció",
-    logoUrl: "https://site-2871605.mozfiles.com/files/2871605/logolist/s/N%C3%A9vtelen%20-9d12c71a.jpg",
+    logoUrl: "https://storage.googleapis.com/webild/users/user_3NFSNfcKO0viL3qiC1n0Umz7X7k/uploaded-1796849577688-kwhus9gw.png",
     tasks: [
       "Midea termékek promóciós kampányai",
       "Black Week kampánykommunikáció",
