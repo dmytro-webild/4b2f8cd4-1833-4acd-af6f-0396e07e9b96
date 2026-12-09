@@ -1,5 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Onest:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
 @import "./styles/masks.css";
@@ -10,15 +9,15 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #faeff3;
-  --primary-cta-text: #070305;
-  --secondary-cta: #150c10;
-  --secondary-cta-text: #faeff3;
-  --background-accent: #ff7aa8;
+  --primary-cta: #edf4fa;
+  --primary-cta-text: #01030a;
+  --secondary-cta: #080e18;
+  --secondary-cta-text: #edf4fa;
+  --background-accent: #46c2ff;
 
-  --background: #070305;
-  --foreground: #faeff3;
-  --card: #fdfafb;
+  --background: #01030a;
+  --foreground: #edf4fa;
+  --card: #f9fbfd;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -26,28 +25,28 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #180e13;
-  --muted-foreground: #ad9ea4;
+  --muted: #0b111c;
+  --muted-foreground: #98a2ad;
   --accent: var(--background-accent);
-  --accent-foreground: #070305;
-  --deep: #040103;
-  --deep-foreground: #faeff3;
+  --accent-foreground: #01030a;
+  --deep: #000105;
+  --deep-foreground: #edf4fa;
   --destructive: #ff6b6b;
   --destructive-foreground: #020405;
-  --border: #33262c;
+  --border: #232933;
   --input: #252b2c;
   --ring: var(--primary-cta);
 
-  --particle-a: #ff7aa8;
-  --particle-b: #a24dff;
-  --particle-c: #ffc2dc;
-  --particle-d: #ff4f7a;
-  --aurora-1: #5c1530;
-  --aurora-2: #7a2a5a;
-  --aurora-3: #2a1a50;
+  --particle-a: #46c2ff;
+  --particle-b: #2a5cff;
+  --particle-c: #9ae6ff;
+  --particle-d: #1f8fff;
+  --aurora-1: #0a3a5c;
+  --aurora-2: #145a8a;
+  --aurora-3: #0a1a50;
 
-  --font-heading: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: "Onest", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-label: "Geist Mono", ui-monospace, Menlo, monospace;
   --heading-weight: 300;
   --heading-tracking: -0.035em;
@@ -135,14 +134,14 @@
     margin: 0;
     background-color: var(--background);
     color: var(--foreground);
-    font-family: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
     min-height: 100vh;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Onest", "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-weight: var(--heading-weight);
     letter-spacing: var(--heading-tracking);
     line-height: var(--heading-leading);
