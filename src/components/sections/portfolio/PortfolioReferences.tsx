@@ -135,11 +135,11 @@ export default function PortfolioReferences({
                     </p>
                   </div>
                   {item.logoUrl && (
-                    <div className="h-14 sm:h-16 w-28 sm:w-36 rounded-[var(--radius-image)] bg-background p-2 sm:p-2.5 flex items-center justify-center border border-border/60 shrink-0 shadow-xs overflow-hidden">
+                    <div className="h-16 sm:h-20 w-32 sm:w-40 rounded-[var(--radius-image)] bg-white p-2.5 sm:p-3 flex items-center justify-center border border-border/60 shrink-0 shadow-xs">
                       <Media
                         src={item.logoUrl}
                         alt={item.client}
-                        className={cn("h-full w-full object-contain transition-transform duration-300 group-hover:scale-105", item.logoScale)}
+                        className={cn("max-h-full max-w-full h-auto w-auto object-contain transition-transform duration-300 group-hover:scale-105", item.logoScale)}
                       />
                     </div>
                   )}
