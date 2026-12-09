@@ -29,7 +29,7 @@ const DEFAULT_REFERENCES: ReferenceItem[] = [
   {
     client: "VATAM GROUP",
     category: "Marketing és márkaépítés",
-    logoUrl: "https://site-2871605.mozfiles.com/files/2871605/logolist/s/images-253cc26b.png",
+    logoUrl: "https://storage.googleapis.com/webild/users/user_3NFSNfcKO0viL3qiC1n0Umz7X7k/uploaded-1796849669300-94lt3cg0.png",
     tasks: [
       "Közösségimédia-tartalmak és bejegyzések",
       "Marketingkommunikáció és kampányötletek",
