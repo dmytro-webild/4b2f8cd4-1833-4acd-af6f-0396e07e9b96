@@ -2,8 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import { List } from "lucide-react";
-import MakroTitle from "@/components/kit/MakroTitle";
+import GrainTitle from "@/components/kit/GrainTitle";
 import { MotionMedia } from "@/components/kit/Media";
 
 type HeroDriftProps = {
@@ -30,6 +29,8 @@ export default function HeroDrift({
 }: HeroDriftProps) {
   const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.6 });
   const imageY = useTransform(progress, [0, 1], ["0%", reduce ? "0%" : "5%"]);
@@ -45,19 +46,31 @@ export default function HeroDrift({
       className={`relative isolate overflow-hidden bg-background pb-[var(--section-space)] pt-[clamp(6.5rem,9vw,8.5rem)] text-foreground ${className ?? ""}`}
     >
       <div className="relative mx-auto flex w-[var(--container)] flex-col items-center text-center">
+        <GrainTitle titleRef={titleRef} text={title} />
+
         <motion.div {...appear(24, 0)} className="flex max-w-full items-center gap-[0.5rem] rounded-full bg-card px-[0.875rem] py-[0.375rem] text-card-foreground shadow-xs">
-          <List aria-hidden="true" className="size-4 shrink-0 opacity-75 text-accent-foreground" strokeWidth={1.5} />
+          <img
+            src="https://storage.googleapis.com/webild/users/user_3NFSNfcKO0viL3qiC1n0Umz7X7k/uploaded-1796850689309-wo4j3cd9.png"
+            alt="LUMEN. logo"
+            className="h-4 w-auto object-contain mix-blend-multiply dark:invert"
+          />
           <p className="truncate text-[length:var(--text-label)] font-medium leading-[1.5]">LUMEN. – Ötletekből érték.</p>
         </motion.div>
 
-        <MakroTitle
-          tag="h1"
-          text={title}
-          immediate
-          byLine
-          delay={introDelay + 0.12}
-          className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[14em] text-[length:var(--text-display)] font-light leading-[1.1] tracking-[var(--heading-tracking)]"
-        />
+        <div className="relative mt-[clamp(1.25rem,2.4vw,2rem)] flex flex-col items-center">
+          <motion.img
+            {...appear(24, 0.08)}
+            src="https://storage.googleapis.com/webild/users/user_3NFSNfcKO0viL3qiC1n0Umz7X7k/uploaded-1796850689309-wo4j3cd9.png"
+            alt="Lumen Logo"
+            className="h-10 md:h-14 w-auto mb-3 object-contain mix-blend-multiply dark:invert"
+          />
+          <h1
+            ref={titleRef}
+            className="max-w-[14em] text-[length:var(--text-display)] font-light leading-[1.1] tracking-[var(--heading-tracking)]"
+          >
+            {title}
+          </h1>
+        </div>
 
         {description && (
           <motion.p {...appear(48, 0.45)} className="mt-[clamp(1rem,2vw,1.5rem)] max-w-[34rem] text-balance text-[length:var(--text-body-lg)] leading-[1.5] text-muted-foreground">
