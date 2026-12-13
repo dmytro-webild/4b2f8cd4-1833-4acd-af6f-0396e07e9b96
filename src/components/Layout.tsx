@@ -48,7 +48,7 @@ export default function Layout() {
               links: [
                 { text: "+36 70 599 5864", href: "tel:+36705995864" },
                 { text: "lumen.agency@outlook.hu", href: "mailto:lumen.agency@outlook.hu" },
-                { text: "www.lumenbrand.net", href: "https://www.lumenbrand.net" },
+                { text: "www.lumenbrand.eu", href: "https://www.lumenbrand.net" },
               ]
             },
             {
