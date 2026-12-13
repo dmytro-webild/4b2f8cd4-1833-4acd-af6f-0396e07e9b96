@@ -109,13 +109,13 @@ export default function ContactInlineField({
           </a>
 
           <a
-            href="https://www.lumenbrand.net"
+            href="https://www.lumenbrand.eu"
             target="_blank"
             rel="noopener noreferrer"
             className="kit-card flex flex-col items-center justify-center p-4 border border-border/50 text-center transition-all duration-300 hover:border-foreground/30 shadow-xs"
           >
             <span className="text-xl mb-1">🌐</span>
-            <span className="font-medium text-[length:var(--text-body)] text-foreground">www.lumenbrand.net</span>
+            <span className="font-medium text-[length:var(--text-body)] text-foreground">www.lumenbrand.eu</span>
             <span className="text-[length:var(--text-small)] text-muted-foreground">Weboldal</span>
           </a>
         </div>
